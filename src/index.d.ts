@@ -57,6 +57,24 @@ export interface CheckReportResult {
   outputFile: string
 }
 
+/** 语言包非法 key 条目 */
+export interface InvalidKeyItem {
+  /** 语言标识 */
+  lang: string
+  /** 语言包文件相对项目根的路径 */
+  file: string
+  /** 扁平的非法 key */
+  key: string
+}
+
+/** 语言包非法 key 校验结果 */
+export interface InvalidKeyCheckResult {
+  /** 是否通过（无非法 key 且所有语言包可正常解析） */
+  success: boolean
+  /** 非法 key 列表 */
+  invalidKeys: InvalidKeyItem[]
+}
+
 /** 重复 key 条目 */
 export interface DuplicateKeyItem {
   /** 语言标识 */
@@ -98,6 +116,14 @@ export function zhCheck(scanTargets: string | string[], options?: I18nCheckConfi
  * @returns 检测结果与报告文件路径
  */
 export function langKeyCheck(scanTargets: string | string[], options?: I18nCheckConfig): CheckReportResult
+
+/**
+ * 语言包 key 合法性校验
+ * @param scanTargets 限定校验的文件或目录（相对项目根或绝对路径），不传时校验全部语言包
+ * @param options 配置覆盖项
+ * @returns 检测结果
+ */
+export function invalidKeyCheck(scanTargets?: string | string[], options?: I18nCheckConfig): InvalidKeyCheckResult
 
 /**
  * 语言包重复顶层 key 检测

@@ -29,6 +29,13 @@ npx vue-zh-i18n-check src/views src/components
 npx vue-zh-i18n-check --only zh     # 硬编码中文
 npx vue-zh-i18n-check --only lang   # 语言包 key 完整性
 npx vue-zh-i18n-check --only dup    # 语言包重复 key
+npx vue-zh-i18n-check --only key    # 语言包非法 key（轻量，不扫描源码）
+
+# 逗号组合多项检测（同一进程执行）
+npx vue-zh-i18n-check --only dup,key
+
+# 限定校验的语言包文件/目录（如 lint-staged 传入的暂存文件），不传时校验全部语言包
+npx vue-zh-i18n-check --only key src/locale/lang/zh-CN/field.json
 
 # 指定项目根目录 / 配置文件
 npx vue-zh-i18n-check --root /path/to/project --config i18n-check.config.mjs
@@ -88,11 +95,12 @@ export default {
 ## 编程 API
 
 ```js
-import { zhCheck, langKeyCheck, dupKeyCheck, checkAll } from '@toesbieya/vue-zh-i18n-check'
+import { zhCheck, langKeyCheck, invalidKeyCheck, dupKeyCheck, checkAll } from '@toesbieya/vue-zh-i18n-check'
 
 // 各函数接受与配置文件相同的覆盖项（root 默认为 process.cwd()）
 zhCheck('src', { root: process.cwd(), ignore: ['src/assets'] })   // { success, outputFile }
 langKeyCheck('src')                                               // { success, outputFile }
+invalidKeyCheck(['src/locale/lang/zh-CN/field.json'])             // { success, invalidKeys }，不传目标时校验全部语言包
 dupKeyCheck()                                                     // { success, duplicates }
 checkAll('src')                                                   // lang + zh，{ success }
 ```
@@ -130,6 +138,13 @@ checkAll('src')                                                   // lang + zh�
   }
 }
 ```
+
+## invalid-key-check 说明
+
+- 独立校验语言包 JSON 内部的 key 段是否符合命名规范（默认仅允许中文、字母、数字，可通过 `lang.validateKey` 自定义），阻塞性问题（退出码 1）；
+- 不扫描源码、不生成报告、不依赖 `typescript`，适合挂在 build 前置与 lint-staged；
+- 位置参数可传文件或目录限定校验范围（仅校验位于语言包目录内的文件，其余跳过并提示），不传时校验全部语言包；
+- Json 解析失败同样视为失败，避免坏文件被静默放过。
 
 ## 测试
 

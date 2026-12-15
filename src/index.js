@@ -5,6 +5,7 @@
 export { resolveConfig, DEFAULT_CONFIG } from './config.js'
 export { zhCheck } from './checker/zh-check.js'
 export { langKeyCheck } from './checker/lang-key-check.js'
+export { invalidKeyCheck } from './checker/invalid-key-check.js'
 export { dupKeyCheck, detectDuplicateKeys } from './checker/dup-key-check.js'
 
 import { zhCheck } from './checker/zh-check.js'
